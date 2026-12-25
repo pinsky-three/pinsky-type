@@ -1,6 +1,6 @@
 # Pinsky Vertical · Superficies
 
-[Open the offline studio](index.html) · [Compare YouTube designs](../../youtube/vertical/compare.html) · [Typeface](../index.html)
+[Open the offline studio](index.html) · [Compare YouTube designs](https://github.com/pinsky-three/youtube/tree/main/vertical) · [Typeface](../index.html)
 
 ![PINSKY at three angles](transition.png)
 

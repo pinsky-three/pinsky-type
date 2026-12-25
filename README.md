@@ -4,6 +4,14 @@ A display typeface based on Bregy Malpartida’s Pinsky Three lettering. It uses
 
 [Try the typeface offline](index.html) · [See the alphabet](specimen.png) · [Compare profile crops](artwork/crops.png)
 
+## Surfaces
+
+![PINSKY on a catenoid as it opens into a helicoid](surfaces/transition.png)
+
+Open [the interactive studio](surfaces/index.html) locally to bend the lettering and export paths or meshes. The [geometry notes](surfaces/README.md) explain the maps and the [Rust library](surfaces/rust/) lets you supply your own surface.
+
+The offline pages work independently. To rebuild the studio and the channel comparison together, clone [the YouTube project](https://github.com/pinsky-three/youtube) as `youtube` beside `pinsky-type`.
+
 ## Using the fonts
 
 Open both TTF files in Font Book to install **Pinsky Vertical** and **Pinsky Vertical Tall**. OTF is an alternative desktop format. Use one format per cut to avoid duplicate entries. The WOFF2 files are for websites.
