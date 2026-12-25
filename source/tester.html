@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinsky Vertical · Taller de tipografía</title>
+<style>
+@font-face{font-family:DM;src:url(data:font/woff2;base64,%DM%);font-weight:100 1000}
+@font-face{font-family:Regular;src:url(data:font/woff2;base64,%REG%)}
+@font-face{font-family:Tall;src:url(data:font/woff2;base64,%TALL%)}
+*{box-sizing:border-box}
+body{background:#0b0b0b;color:#f6f6f6;margin:0;font:16px/1.35 DM,sans-serif;letter-spacing:-.025em;--cut:Regular;--hot:#fb651a;color-scheme:dark}
+main{width:min(1200px,100% - 56px);margin:auto;padding-bottom:48px}
+header,nav,.row,.tools,.group,footer{display:flex;align-items:center;gap:18px}header,.row,footer{justify-content:space-between}
+header{padding:20px 0 24px}h1,h2{margin:0;font-weight:520;letter-spacing:-.045em}h1{font-size:24px;display:flex;gap:16px;align-items:center}
+.brand{font:30px/1 Regular;letter-spacing:0}
+h2{font-size:24px}button,input,select,a{font:inherit;letter-spacing:inherit;color:inherit}
+button,a,select{cursor:pointer}button,a{border:0;background:none;padding:6px 0;text-decoration:none;color:#c8c8c6}
+button:hover,a:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+select{border:0;background:#292929;padding:9px 14px;border-radius:5px}
+input{display:block;width:100%;min-width:0;background:#222;border:0;padding:8px 15px;height:48px;border-radius:5px;font-size:21px;outline-offset:2px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.download{background:#fafafa;color:#101010;padding:11px 20px;border-radius:40px;font-weight:620;white-space:nowrap}
+.download:hover{background:#e2e2df;color:#000;text-decoration:none}
+.panel{background:#171717;padding:24px}
+.tools{display:grid;grid-template-columns:minmax(170px,1fr) auto auto auto;gap:28px}
+#canvas{height:clamp(244px,26vw,368px);padding:24px 0;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#canvas svg{display:block;max-width:100%;max-height:100%}
+#canvas.light{background:#f6f5f0;margin:16px 0;padding:32px}
+.panel .row,.muted,footer{font-size:14px;color:#b4b4b4}
+#guide{position:relative;height:30px;color:#ccc;font-size:14px}#guide span{position:absolute;transform:translateX(-50%)}#count{font-variant-numeric:tabular-nums}button[aria-pressed=true]{color:#fff;font-weight:650}
+.mode,.sets{display:flex;gap:18px;flex-wrap:wrap}
+#library{margin-top:32px}
+#letters{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin-top:18px}
+#letters button{background:#181818;color:#f6f6f6;display:flex;flex-direction:column;align-items:center;padding:10px 0;min-width:0;font-size:14px;gap:4px}
+#letters button:hover,#letters button:focus-visible{color:var(--hot);background:#252525;text-decoration:none}
+#letters .shape{font:54px/1.24 var(--cut);letter-spacing:0}
+#letters button span:last-child{color:#bbb}
+footer{margin-top:40px}#hint{margin:12px 0 0;color:#bbb;font-size:14px}
+input[type=range]{width:116px;height:32px;padding:0;accent-color:white}
+.group{gap:10px}.group label{white-space:nowrap}
+button:disabled{opacity:.45;cursor:default}
+@media(max-width:960px){.tools{grid-template-columns:1fr auto;gap:12px 20px}#letters{grid-template-columns:repeat(9,minmax(0,1fr))}#library .row{display:block}.sets{margin-top:10px}nav{gap:12px}}
+@media(max-width:650px){main{width:calc(100% - 32px)}header{padding:18px 0}h1{font-size:20px}h2{font-size:21px}.brand{display:none}nav a:first-child{display:none}nav{font-size:14px}.panel{padding:14px}.tools{gap:14px 10px;grid-template-columns:1fr auto}.group{gap:6px}input[type=range]{width:72px}input{font-size:18px;padding:8px}button,select,.group{font-size:14px}select{padding:12px 4px}.download{padding:10px 14px}#canvas{height:205px;padding:16px 2px}#canvas.light{padding:15px 10px}.mode{gap:11px}.panel .row{flex-wrap:wrap;gap:0 8px}#letters{grid-template-columns:repeat(6,minmax(0,1fr))}#letters .shape{font-size:min(42px,9vw)}#letters button{padding:7px 0}.sets{gap:0 16px}footer{flex-wrap:wrap;font-size:14px}#library{margin-top:24px}}
+</style>
+<main>
+<header><div class="group"><svg class="brand" viewBox="0 0 2884 988" width="68" height="24" aria-hidden="true">
+<rect x="0" y="0" width="160" height="984" fill="#f6f6f6"/>
+<rect x="268" y="0" width="160" height="468" fill="#f6f6f6"/>
+<rect x="540" y="0" width="160" height="984" fill="#f6f6f6"/>
+<rect x="816" y="0" width="160" height="984" fill="#f6f6f6"/>
+<rect x="1088" y="132" width="160" height="848" fill="#f6f6f6"/>
+<rect x="1360" y="0" width="160" height="468" fill="#f6f6f6"/>
+<rect x="1360" y="852" width="160" height="128" fill="#f6f6f6"/>
+<rect x="1632" y="0" width="160" height="128" fill="#f6f6f6"/>
+<rect x="1632" y="532" width="160" height="456" fill="#f6f6f6"/>
+<rect x="1912" y="0" width="160" height="984" fill="#f6f6f6"/>
+<rect x="2180" y="0" width="160" height="420" fill="#f6f6f6"/>
+<rect x="2180" y="564" width="160" height="420" fill="#f6f6f6"/>
+<rect x="2452" y="0" width="160" height="468" fill="#f6f6f6"/>
+<rect x="2452" y="852" width="160" height="128" fill="#f6f6f6"/>
+<rect x="2724" y="0" width="160" height="984" fill="#f6f6f6"/>
+</svg><h1>Pinsky Vertical</h1></div>
+<nav><a href="#library">Caracteres</a><a id="fontlink" href="fonts/PinskyVertical-Regular.ttf" download>Descargar TTF ↓</a></nav></header>
+<section class="panel" aria-label="Probar la tipografía">
+<div class="tools">
+<input id="phrase" aria-label="Texto de prueba" value="PINSKY" placeholder="Escribe una palabra" maxlength="80" autocomplete="off" spellcheck="false">
+<select aria-label="Corte" id="cut"><option value="Regular">Regular</option><option value="Tall">Tall</option></select>
+<div class="group"><label for="gap">Espaciado</label><input type="range" min="0" max="180" value="0" id="gap"></div>
+<button id="exp" class="download">Guardar SVG ↓</button></div>
+<div id="canvas"></div><div id="guide" hidden aria-hidden="true"></div>
+<div class="row"><div class="mode"><button id="signature" aria-pressed="true">Firma</button><button id="solo" aria-pressed="false">Una tinta</button><button id="light" aria-pressed="false">Papel</button></div><div class="mode"><button id="decode" aria-pressed="false">Guía de letras</button></div><span id="count" role="status"></span></div>
+</section>
+<section id="library"><div class="row"><h2>Caracteres</h2><div class="sets" id="sets"></div></div>
+<p id="hint">Selecciona un carácter para insertarlo en el texto.</p>
+<div id="letters"></div></section>
+<footer><span>Pinsky Three · Bregy Malpartida</span><a href="https://pinsky.studio/">pinsky.studio ↗</a></footer>
+</main>
+<script>
+const data=%DATA%, fonts={Regular:'%TTF%',Tall:'%TTALL%'};
+const $=id=>document.getElementById(id);
+const el=$('phrase'), cut=$('cut'), canvas=$('canvas');
+const groups={'Mayúsculas':'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ','Minúsculas':'abcdefghijklmnñopqrstuvwxyz','Números':'0123456789⁰¹²³ⁿ₀₁₂₃','Signos':'¿?¡!.,:;…·-–—_“”‘’«»()[]{}<>/\\@#%&$€¢£©®™|^~*\x27\x22\x60','Fórmulas':'=+−×÷±≠≈≤≥∞πθφαβλμΔΣΩ∫√∂←↑→↓°'};
+groups['Más letras']=Object.keys(data.Regular).filter(c=>c.trim()&&!Object.values(groups).join('').includes(c)).join('')
+let group='Mayúsculas', color='signature', svg=''
+function display(){
+ const db=data[cut.value], letters=[...el.value.normalize('NFC')], bad=letters.filter(c=>!db[c])
+ const labels=[],r=[],space=Number($('gap').value)
+ let x=0,cols=0;
+ const tone=color==='light'?'#151410':'#f6f5f0'
+ for(const c of letters){
+  if(!db[c])continue
+  const [advance,bars]=db[c];cols+=new Set(bars.map(p=>p[0])).size
+  labels.push([c,x+advance/2]);bars.forEach(([a,b,w,h],j)=>{
+   let colorHere=color==='signature'&&((c==='S'&&(j===1||j===2))||(c==='Y'&&j===1))?'#fb651a':tone
+   r.push([x+a,b,w,h,colorHere])
+  })
+  x+=advance+space
+ }
+ $('exp').disabled=!r.length||!!bad.length
+ $('count').textContent=bad.length?'Sin glifo para '+[...new Set(bad)].join(' '):letters.filter(c=>c.trim()).length+' caracteres · '+cols+' columnas'
+ $('guide').replaceChildren();canvas.classList.toggle('light',color==='light')
+ canvas.style.color=tone
+ if(!r.length){canvas.textContent='Escribe para probar la fuente';return}
+ const x0=Math.min(...r.map(a=>a[0])), y0=Math.min(...r.map(a=>a[1])), width=Math.max(...r.map(a=>a[0]+a[2]))-x0,height=Math.max(...r.map(a=>a[1]+a[3]))-y0
+ svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="'+[x0,y0,width,height].join(' ')+'">'+r.map(([a,b,w,h,f])=>'<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>').join('')+'</svg>'
+ canvas.innerHTML=svg
+ canvas.firstChild.setAttribute('aria-label',el.value)
+ canvas.firstChild.setAttribute('role','img')
+ const guide=$('guide')
+ if(!guide.hidden){
+   const transform=canvas.firstChild.getScreenCTM(), ox=transform.e-guide.getBoundingClientRect().left
+   let last=-1000
+   for(const [c,m] of labels){
+    const p=ox+m*transform.a
+    if(p-last<10 || p<0 || p>guide.clientWidth)continue
+    const span=document.createElement('span');span.textContent=c;span.style.left=p+'px';guide.appendChild(span);last=p
+   }
+ }
+}
+function showSet(g){
+ group=g
+ for(const b of $('sets').children)b.setAttribute('aria-pressed',String(b.textContent===g))
+ $('letters').replaceChildren()
+ for(const c of groups[g]){
+  const b=document.createElement('button'),s=document.createElement('span'),t=document.createElement('span')
+  s.className='shape';s.setAttribute('aria-hidden','true');s.textContent=t.textContent=c;b.append(s,t)
+  b.onclick=()=>{if(el.value.length-el.selectionEnd+el.selectionStart>=80)return; el.setRangeText(c,el.selectionStart,el.selectionEnd,'end');display();el.focus({preventScroll:true})}
+  $('letters').appendChild(b)
+ }
+}
+function selectCut(){
+ document.body.style.setProperty('--cut',cut.value)
+ $('fontlink').href='data:font/ttf;base64,'+fonts[cut.value]
+ $('fontlink').download='PinskyVertical'+(cut.value==='Tall'?'Tall':'')+'-Regular.ttf'
+ display()
+}
+for(const key of Object.keys(groups)){
+ const b=document.createElement('button');b.textContent=key;b.onclick=()=>showSet(key);$('sets').appendChild(b)
+}
+for(const id of ['signature','solo','light'])$(id).onclick=()=>{color=id;for(const b of document.querySelectorAll('.mode button:not(#decode)'))b.setAttribute('aria-pressed',String(b.id===id));display()}
+$('decode').onclick=()=>{$('guide').hidden=!$('guide').hidden;$('decode').setAttribute('aria-pressed',String(!$('guide').hidden));display()}
+window.addEventListener('resize',display)
+el.oninput=display;cut.onchange=selectCut;$('gap').oninput=display
+$('exp').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.download='Pinsky-'+cut.value+'-'+el.value.replace(/[^a-z0-9ñáéíóú]/gi,'_').slice(0,36)+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
+showSet(group);selectCut();el.setSelectionRange(el.value.length,el.value.length)
+</script></html>
