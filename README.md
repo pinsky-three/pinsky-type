@@ -10,7 +10,7 @@ A display typeface based on Bregy Malpartida’s Pinsky Three lettering. It uses
 
 Open [the interactive studio](surfaces/index.html) locally to bend the lettering and export paths or meshes. The [geometry notes](surfaces/README.md) explain the maps and the [Rust library](surfaces/rust/) lets you supply your own surface.
 
-The offline pages work independently. To rebuild the studio and the channel comparison together, clone [the YouTube project](https://github.com/pinsky-three/youtube) as `youtube` beside `pinsky-type`.
+The offline pages work independently. Rebuild the studio from `surfaces/` with `npm ci`, `npm test` and `npm run build`.
 
 ## Using the fonts
 

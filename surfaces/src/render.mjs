@@ -31,15 +31,15 @@ export function vector(g,s){
  }).join('\n')
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+d+'</svg>'
 }
-export function planarDraw(g,s,canvas){
+export function planarDraw(g,s,canvas,{w,h,cx,cy}){
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height
- ctx.fillStyle='#151515';ctx.fillRect(0,0,W,H)
+ ctx.fillStyle='#101010';ctx.fillRect(0,0,W,H)
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity
  for(const b of g.bars)for(const [x,y] of b.outline){x0=min(x0,x);y0=min(y0,y);x1=max(x1,x);y1=max(y1,y)}
- const k=min(W*.86/(x1-x0),H*.81/(y1-y0))*s.zoom
+ const k=min(w*.9/(x1-x0),h*.9/(y1-y0))*s.zoom
  function lines(pts,fill,color,width){
   ctx.beginPath()
-  for(const [x,y] of pts)ctx.lineTo(W/2+k*(x-(x1+x0)*.5),H/2-k*(y-(y1+y0)*.5))
+  for(const [x,y] of pts)ctx.lineTo(cx+k*(x-(x1+x0)*.5),cy-k*(y-(y1+y0)*.5))
   if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
  }
  if(s.grid){
@@ -74,17 +74,25 @@ function light(nx,ny,nz){
  const key=max(0,-.39*nx+.72*ny+.575*nz)
  return min(1,.43+.51*key+.11*nz+.065*(1-nz)**5)
 }
-export function draw(g,s,canvas,quick=false){
- if(planar(s.id))return planarDraw(g,s,canvas)
+// The interactive canvas extends behind the controls. Fit only the initial
+// composition to the clear region. Exports use the full output rectangle.
+export function draw(g,s,canvas,quick=false,frame){
+ const view=frame??{w:canvas.width,h:canvas.height,cx:canvas.width/2,cy:canvas.height/2}
+ if(planar(s.id))return planarDraw(g,s,canvas,view)
+ const {w,h,cx,cy}=view
  texture(g,s)
  const {rotate,R}=camera(s),ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height
  const image=ctx.createImageData(W,H),rgba=image.data,buf=new Uint32Array(rgba.buffer)
- buf.fill(0xff151515)
+ buf.fill(0xff101010)
  const {k,offset,u:um,v:vm}=g.d
  const xs=tw/(2*g.hw*k),ys=th/(2*g.hh*k)
- const gridStep=s.id==='band'?PI/14:s.id==='sphere'?.2:.24
- const area=s.surface,show=s.grid,gridPX=.0029/s.zoom
- function paint(i,u,v,L){
+ const gridStep=['band','torus'].includes(s.id)?PI/14:s.id==='sphere'?.2:.18
+ const area=s.surface,show=s.grid
+ // Approximate the projected pixel footprint in chart coordinates. A fixed
+ // UV width makes the grid disappear near a fold or stereographic pole.
+ const lineRadius=max(.65,min(w,h)/800)
+ let gridU,gridV
+ function paint(i,u,v,L,back=false){
    const a=(u-offset)*xs+tw/2,b=v*ys+th/2
    const mark=a>=0&&b>=0&&a<tw&&b<th?mask[floor(a)+tw*floor(b)]:0
    let r=246,gc=242,bc=232
@@ -92,26 +100,30 @@ export function draw(g,s,canvas,quick=false){
    else if(mark===1){
      if(area){r=27;gc=26;bc=24}else L=.46+.54*L
    }else{
-     const gu=u/gridStep,gv=v/gridStep
-     if(show&&(abs(gu-Math.round(gu))*gridStep<gridPX||abs(gv-Math.round(gv))*gridStep<gridPX)){
-       if(area)L*=.63;else L*=.40
-     }else if(!area)return false
+     if(!show&&!area)return false
+     const du=abs(u-gridStep*Math.round(u/gridStep))
+     const dv=abs(v-gridStep*Math.round(v/gridStep))
+     const onGrid=show&&(du<gridU&&gridU<gridStep*.13||dv<gridV&&gridV<gridStep*.13)
+     if(onGrid)L*=area?.63:.46
+     else if(!area)return false
    }
+   if(back)L*=.52
    const p=i*4;rgba[p]=r*L;rgba[p+1]=gc*L;rgba[p+2]=bc*L
    return true
  }
  if(s.id==='sphere'){
-   const r=.436*min(W,H)*s.zoom
+   const r=.47*min(w,h)*s.zoom, shift=s.shift||0
    const [a,b,c]=R
-   for(let row=max(0,floor(H*.5-r));row<min(H,H*.5+r);row++){
-     const y=(H*.5-row-.5)/r,span=sqrt(max(0,1-y*y))*r
-     for(let col=max(0,floor(W*.5-span));col<min(W,W*.5+span);col++){
-       const x=(col+.5-W*.5)/r,zz=1-x*x-y*y
+   for(let row=max(0,floor(cy-r));row<min(H,cy+r);row++){
+     const y=(cy-row-.5)/r,span=sqrt(max(0,1-y*y))*r
+     for(let col=max(0,floor(cx-span));col<min(W,cx+span);col++){
+       const x=(col+.5-cx)/r,zz=1-x*x-y*y
        if(zz<0)continue
        const z=sqrt(zz)
        for(let side=1;side>=-1;side-=2){
          const dz=side*z,div=s.param*max(1e-9,1+c[0]*x+c[1]*y+c[2]*dz)
-         if(paint(row*W+col,(a[0]*x+a[1]*y+a[2]*dz)/div,(b[0]*x+b[1]*y+b[2]*dz)/div,light(x,y,dz)))break
+         gridU=gridV=lineRadius/(r*div)
+         if(paint(row*W+col,(a[0]*x+a[1]*y+a[2]*dz)/div-shift/s.param,(b[0]*x+b[1]*y+b[2]*dz)/div,light(x,y,dz),side<0))break
        }
      }
    }
@@ -125,7 +137,7 @@ export function draw(g,s,canvas,quick=false){
      x0=min(x,x0);x1=max(x,x1);y0=min(y,y0);y1=max(y,y1)
      points.push({x,y,z,u,v,l:0})
    }
-   const factor=min(W*.9/(x1-x0),H*.87/(y1-y0))*s.zoom
+   const factor=min(w*.92/(x1-x0),h*.91/(y1-y0))*s.zoom
    for(let i=0;i<points.length;i++){
      const p=points[i],l=i%(nu+1)?points[i-1]:p,r=i%(nu+1)!==nu?points[i+1]:p
      const a=points[i-nu-1]||p,b=points[i+nu+1]||p
@@ -133,13 +145,19 @@ export function draw(g,s,canvas,quick=false){
      const X=uy*vz-uz*vy,Y=uz*vx-ux*vz,Z=ux*vy-uy*vx,k=1/sqrt(X*X+Y*Y+Z*Z)
      p.l=light(X*k,Y*k,Z*k)
    }
-   for(const p of points){p.x=W*.5+factor*(p.x-(x0+x1)/2);p.y=H*.5-factor*(p.y-(y0+y1)/2)}
+   for(const p of points){p.x=cx+factor*(p.x-(x0+x1)/2);p.y=cy-factor*(p.y-(y0+y1)/2)}
    function tri(a,b,c){
      const left=max(0,ceil(min(a.x,b.x,c.x))),right=min(W-1,floor(max(a.x,b.x,c.x)))
      const top=max(0,ceil(min(a.y,b.y,c.y))),bottom=min(H-1,floor(max(a.y,b.y,c.y)))
      const ux=b.x-a.x,uy=b.y-a.y,vx=c.x-a.x,vy=c.y-a.y,det=ux*vy-uy*vx
      if(abs(det)<1e-9)return
      const iv=1/det
+     if(show){
+       // Each triangle has two edges parallel to the source axes.
+       const footprint=(du,dv)=>lineRadius*abs(iv)*sqrt((du*vy-dv*uy)**2+(dv*ux-du*vx)**2)
+       gridU=footprint(b.u-a.u,c.u-a.u)
+       gridV=footprint(b.v-a.v,c.v-a.v)
+     }
      for(let row=top;row<=bottom;row++)for(let col=left;col<=right;col++){
        const dx=col-a.x,dy=row-a.y,r=(dx*vy-dy*vx)*iv,t=(dy*ux-dx*uy)*iv,h=1-r-t
        if(min(h,t,r)<-1e-7)continue

@@ -1,4 +1,4 @@
-import {modes} from './geometry.mjs'
+import {modes,widthSegments} from './geometry.mjs'
 export function paths(g,s){
  return JSON.stringify({
    version:1,typeface:'Pinsky Vertical',settings:s,formula:modes[s.id][2],
@@ -17,7 +17,7 @@ export function obj(g,s){
      b.axis.forEach(vertex)
      out.push('l '+b.axis.map((_,i)=>i+start).join(' '))
    }else{
-     const m=Math.max(2,Math.ceil(b.width*48*g.d.k)),n=b.axis.length-1
+     const m=widthSegments(b,g.d,s.id),n=b.axis.length-1
      for(let j=0;j<=n;j++)for(let i=0;i<=m;i++){
        const p=next
        vertex(b.point(i/m,j/n))

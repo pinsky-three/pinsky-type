@@ -1,0 +1,7 @@
+**
+!Caddyfile
+!package.json
+!package-lock.json
+!build.cjs
+!src/
+!src/**
