@@ -1,16 +1,26 @@
-# Pinsky Vertical
+# Pinsky Type
 
-A display typeface based on Bregy Malpartida’s Pinsky Three lettering. It uses vertical bars with square ends. Their lengths and gaps carry the distinctions between letters. The six capitals in **PINSKY** take **2 + 1 + 2 + 2 + 2 + 2** columns. The gaps within the S, K and Y split those eleven columns into fifteen rectangles.
+**Pinsky Vertical** is a display typeface by Bregy Malpartida. Every glyph is a set of vertical bars with square ends. The six letters in **PINSKY** take **2 + 1 + 2 + 2 + 2 + 2** columns. Gaps in the S, K and Y divide those eleven columns into fifteen rectangles.
 
-[Try the typeface offline](index.html) · [See the alphabet](specimen.png) · [Compare profile crops](artwork/crops.png)
+[Download the repository](https://github.com/pinsky-three/pinsky-type/archive/refs/heads/main.zip) · [Fonts](fonts/) · [Rust geometry](surfaces/rust/) · [Licenses](LICENSES.md)
+
+![Pinsky Vertical Regular and Tall, with labelled letters and numerals](specimen.png)
+
+## Try it offline
+
+Extract the ZIP and open `index.html` in a browser. Type a word, switch between Regular and Tall, then choose **Guardar SVG** to export the individual bars. Open `surfaces/index.html` to map those same bars onto a surface. Both pages include the fonts and work offline without installing anything.
 
 ## Surfaces
 
 ![PINSKY on a catenoid as it opens into a helicoid](surfaces/transition.png)
 
-Open [the interactive studio](surfaces/index.html) locally to bend the lettering and export paths or meshes. The [geometry notes](surfaces/README.md) explain the maps and the [Rust library](surfaces/rust/) lets you supply your own surface.
+The [studio](surfaces/README.md) maps lettering onto ten mathematical surfaces and planar transformations. Export a PNG, a projected SVG, or the underlying paths and meshes as JSON or OBJ. The [Rust library](surfaces/rust/src/lib.rs) uses the same glyph data and has no external dependencies.
 
-The offline pages work independently. Rebuild the studio from `surfaces/` with `npm ci`, `npm test` and `npm run build`.
+To sample the centre lines of PINSKY at 32° between a catenoid and a helicoid, run the example from the repository root.
+
+```sh
+cargo run --manifest-path surfaces/rust/Cargo.toml --locked --offline --quiet --example lines > curves.obj
+```
 
 ## Using the fonts
 
@@ -21,33 +31,42 @@ Open both TTF files in Font Book to install **Pinsky Vertical** and **Pinsky Ver
 - The fonts use a single ink. For the orange details in the S and Y, use **Firma** in the [tester](index.html) and choose **Guardar SVG**. **Una tinta** produces light artwork and **Papel** produces dark artwork. SVG exports have transparent backgrounds and contain the bars as editable rectangles. **Guía de letras** shows the character boundaries on screen.
 - Each cut covers 326 code points, including Latin capitals and lowercase, Spanish punctuation and accents, digits, common symbols and selected mathematical characters. Keep a readable second face for captions, long text and equations. Some letter sequences intentionally look ambiguous at zero spacing.
 
-## YouTube
+## Profile artwork
 
 [Square on black](artwork/profile.png) · [Square on orange](artwork/profile-orange.png) · [Wide on black](artwork/profile-wide.png)
 
 All three are 1024 × 1024 PNGs with the complete signature inside the default circle. The black square version carries the three accent fragments of the portfolio mark. The wide version has thicker stems at small sizes. The matching SVGs and transparent one-colour **PINSKY** and **PINSKY THREE** wordmarks are in [artwork](artwork/).
 
-## Which forms came from the archive?
+## Design sources
 
-| Source in the artist’s workspace | How it informed this edition |
+| Source | How it informed this edition |
 | --- | --- |
-| `relaunch/assets/pinsky.svg`, copied into [source](source/wordmark.svg) | Regular P, I, N, S, K and Y use the measured rectangles, including small differences in the original spacing and bar heights. |
-| `self/pinsky_square.png` | The Tall proportions come from this 1598 × 1600 mark, with 78-pixel bars on a 152-pixel pitch. The coloured artwork preserves the positions of its three orange fragments. The font rounds coordinates to its own units. |
-| `self/pinsky_three/2024-03-21_03-20-29_UTC_1.jpg` and its `pinsky_font` caption | The five words, read by turning the image a quarter turn counterclockwise, informed the reconstructions of A, C, D, E, F, H, L, M, O, R, T, U and V. The divisions between letters are inferred. |
+| [Original wordmark](source/wordmark.svg) | Regular P, I, N, S, K and Y use the measured rectangles, including small differences in spacing and bar heights. |
+| Square signature | The Tall proportions come from a 1598 × 1600 mark with 78-pixel bars on a 152-pixel pitch. The [profile study](artwork/crops.png) preserves the positions of its three orange fragments. |
+| The March 2024 `pinsky_font` study | The five words, read by turning the drawing a quarter turn counterclockwise, informed the reconstructions of A, C, D, E, F, H, L, M, O, R, T, U and V. The divisions between letters are inferred. |
 | New extensions | B, G, J, Q, W, X and Z, lowercase, numerals, accents and symbols extend the same stroke vocabulary. These are proposed designs, with corresponding forms adapted to Tall. |
 
 ## Editing and verification
 
 The editable recipes in [build.py](source/build.py) use a coordinate system measured down from the top of the capitals. Spaces separate columns, commas separate fragments within each column. The two sets of final coordinates are also available in [glyphs.json](source/glyphs.json). Each entry contains the advance followed by rectangles in x, y, width, height order.
 
-Run the following from this folder with Python 3.12, Node.js and rsvg-convert installed.
+For a full rebuild, use Python 3.12, Node.js 24 with npm, stable Rust and `rsvg-convert` from librsvg. Run these commands at the repository root. The build includes all source geometry.
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r source/requirements.txt
 .venv/bin/python source/build.py
 node source/specimen.cjs
+node surfaces/rust/generate.cjs
+npm --prefix surfaces ci
+npm --prefix surfaces test
+npm --prefix surfaces run build
 .venv/bin/python source/check.py
+cargo test --locked --offline --manifest-path surfaces/rust/Cargo.toml
 ```
 
-The checks compare every encoded outline and advance with the vector data, verify the PINSKY word against the supplied SVG after shaping, test Spanish and the stylistic set, and check the profile crops. The offline tester uses the separately licensed [DM Sans](source/DM-Sans-OFL.txt) for controls and labels.
+The checks compare every encoded outline and advance with the vector data, verify the PINSKY word against the supplied SVG after shaping, test Spanish and the stylistic set, and check profile crops, embedded notices and the surface geometry. Rasterised specimen labels can vary with the installed system fonts.
+
+## Licenses
+
+The code uses the [MIT License](LICENSE). The two Pinsky Vertical cuts and their glyph data use the [SIL Open Font License 1.1](fonts/OFL.txt). DM Sans has its [own OFL notice](source/DM-Sans-OFL.txt). The supplied logos and artwork remain reserved. See the [file-by-file scope](LICENSES.md).

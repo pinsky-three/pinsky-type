@@ -2,4 +2,7 @@
 name = "pinsky_vertical"
 version = "0.1.0"
 edition = "2021"
+description = "Pinsky Vertical lettering and parametric surface geometry"
+repository = "https://github.com/pinsky-three/pinsky-type"
+license = "MIT AND OFL-1.1"
 publish = false

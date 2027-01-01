@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: OFL-1.1
+// Copyright 2026 Bregy Malpartida. See ../../../fonts/OFL.txt
 // Generated from the Pinsky Vertical glyphs. Run node rust/generate.cjs to update.
 # [rustfmt::skip]
 pub(super) fn regular(ch:char) -> Option<(i16,&'static [[i16;4]])> {

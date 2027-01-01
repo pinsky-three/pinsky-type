@@ -2,7 +2,7 @@
 Run with Python 3.12 and the dependencies in requirements.txt.
 """
 from pathlib import Path
-import json, math, unicodedata as ud, re, base64
+import json, math, unicodedata as ud, re, base64, os
 from xml.etree import ElementTree as ET
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
@@ -11,6 +11,11 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.agl import UV2AGL
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT/'source'
+STUDIO = ROOT/'surfaces'/'src'
+# Reuse the first build's creation time for reproducible font binaries.
+os.environ.setdefault('SOURCE_DATE_EPOCH', '1798222839')
+OFL = (ROOT/'fonts'/'OFL.txt').read_text(encoding='utf-8').strip()
+COPYRIGHT = OFL.splitlines()[0]
 (ROOT/'fonts').mkdir(exist_ok=True)
 (ROOT/'artwork').mkdir(exist_ok=True)
 # Tokens are individual columns. A comma separates the fragments in a column.
@@ -154,7 +159,13 @@ def make(master,cut,tt):
     else:fb.setupCFF(ps,{'FullName':family+' Regular','FamilyName':family,'Weight':'Regular'},outlines,{})
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=1250,descent=-275,lineGap=0)
-    fb.setupNameTable({'familyName':family,'styleName':'Regular','uniqueFontIdentifier':'1.000;PINS;'+ps,'fullName':family+' Regular','psName':ps,'version':'Version 1.000','description':'Vertical display type based on the Pinsky Three wordmark and pinsky_font studies by Bregy Malpartida.'})
+    fb.setupNameTable({
+        'familyName':family, 'styleName':'Regular', 'uniqueFontIdentifier':'1.000;PINS;'+ps,
+        'fullName':family+' Regular', 'psName':ps, 'version':'Version 1.000',
+        'description':'Vertical display type based on the Pinsky Three wordmark and pinsky_font studies by Bregy Malpartida.',
+        'copyright': COPYRIGHT, 'designer': 'Bregy Malpartida',
+        'licenseDescription': OFL, 'licenseInfoURL': 'https://openfontlicense.org/',
+    })
     fb.setupOS2(sTypoAscender=1250,sTypoDescender=-275,sTypoLineGap=0,usWinAscent=1250,usWinDescent=275,sxHeight=708,sCapHeight=984,usWeightClass=400,fsSelection=0xC0,version=4,fsType=0)
     fb.setupPost()
     fb.setupMaxp()
@@ -189,7 +200,9 @@ for cut,master in data.items():
         rs=join(master,phrase);x0=rs[0][0]
         export_svg(phrase.lower().replace(' ','-')+'-'+cut.lower(),max(x+w for x,y,w,h in rs)-x0, max(y+h for x,y,w,h in rs),[(x-x0,y,w,h,'#151410') for x,y,w,h in rs])
 assert sorted((x-14,y,w,h) for x,y,w,h in join(base,'PINSKY'))==raw
-(SRC/'glyphs.json').write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False))
+glyphs = json.dumps(data,separators=(',',':'),ensure_ascii=False)
+for dest in [SRC, STUDIO]:
+    (dest/'glyphs.json').write_text(glyphs, encoding='utf-8')
 # The square signature had three orange fragments in otherwise pale ink.
 black='#111110';paper='#f6f5f0';orange='#fb651a'
 for key,master,scale_,bg,fg,accent in [
@@ -203,7 +216,15 @@ for key,master,scale_,bg,fg,accent in [
         color=accent if i in (6,7,13) else fg
         result.append((round(512+(x-x0-width/2)*scale_,3),round(512+(y-height/2)*scale_,3),round(w*scale_,3),round(h*scale_,3),color))
     export_svg(key,1024,1024,result)
-page=(SRC/'tester.html').read_text()
+# The studio also builds in a container with only surfaces/ available.
+notices = '\n\n'.join([
+    'Code\n' + (ROOT/'LICENSE').read_text(encoding='utf-8').strip(),
+    'Pinsky Vertical and Pinsky Vertical Tall\n' + OFL,
+    'DM Sans\n' + (SRC/'DM-Sans-OFL.txt').read_text(encoding='utf-8').strip(),
+    'Pinsky logos and supplied artwork © 2026 Bregy Malpartida. All rights reserved.',
+]) + '\n'
+(STUDIO/'NOTICES.txt').write_text(notices, encoding='utf-8')
+page=(SRC/'tester.html').read_text().replace('%NOTICES%', notices)
 for key,path in {'DM':'source/dm-sans.woff2','REG':'fonts/PinskyVertical-Regular.woff2','TALL':'fonts/PinskyVerticalTall-Regular.woff2','TTF':'fonts/PinskyVertical-Regular.ttf','TTALL':'fonts/PinskyVerticalTall-Regular.ttf'}.items():
     page=page.replace('%'+key+'%',base64.b64encode((ROOT/path).read_bytes()).decode())
-(ROOT/'index.html').write_text(page.replace('%DATA%',json.dumps(data,ensure_ascii=False,separators=(',',':'))))
+(ROOT/'index.html').write_text(page.replace('%DATA%',glyphs), encoding='utf-8')

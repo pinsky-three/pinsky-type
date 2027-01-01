@@ -1,6 +1,6 @@
 # Pinsky Three · Superficies
 
-[Open the offline studio](index.html) · [Typeface](../index.html)
+[Typeface and setup](../README.md) · [Rust example](rust/examples/lines.rs) · [Licenses](../LICENSES.md)
 
 Explore ten mathematical maps with Pinsky Vertical lettering. Edit the text, rotate the surface and export a still image or the underlying geometry. Rendering and downloads run in your browser.
 
@@ -62,7 +62,7 @@ Use precomposed text in Rust. The browser normalizes input to NFC. From the rust
 
 ## Deploy on Railway
 
-Connect the [standalone repository](https://github.com/pinsky-three/pinsky-surfaces) using its `main` branch, or use the `/surfaces` root directory in this repository. Railway [detects the Dockerfile](https://docs.railway.com/builds/dockerfiles) there. The image builds and tests the studio with Node and serves the resulting HTML with Caddy. No custom build command, start command or Railway config file is needed.
+Use `/surfaces` as the root directory in this repository. The [Dockerfile](Dockerfile) builds and tests the studio with Node and serves the resulting HTML with Caddy.
 
 Caddy listens on the injected `PORT`, defaulting to 8080 locally. Set the service’s [HTTP healthcheck path](https://docs.railway.com/deployments/healthchecks) to `/healthz`. Generate a domain under Public Networking to make the service reachable.
 
@@ -83,4 +83,4 @@ npm test
 npm run build
 ```
 
-The build embeds the logo, DM Sans font and studio code in `index.html`. The numerical checks cover the map parameters, geometric invariants, sampled stroke lengths and exports. Run `node rust/generate.cjs` after changing `src/glyphs.json`.
+The build embeds the logo, DM Sans, glyph data, studio code and license notices in `index.html`. The numerical checks cover the map parameters, geometric invariants, sampled stroke lengths and exports. The [typeface build](../README.md#editing-and-verification) generates `src/glyphs.json` and `src/NOTICES.txt`. After changing the typeface, regenerate the Rust table with `node rust/generate.cjs`.

@@ -1,5 +1,5 @@
 """Reload and shape all font formats. Compare outlines against source rectangles."""
-import io, json
+import base64, io, json
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import RecordingPen
@@ -7,6 +7,21 @@ from xml.etree import ElementTree as ET
 import uharfbuzz as hb
 root=Path(__file__).resolve().parent.parent
 models=json.loads((root/'source/glyphs.json').read_text())
+assert set(models)=={'Regular','Tall'}
+assert all(len(cut)==326 for cut in models.values())
+assert (root/'source/glyphs.json').read_bytes()==(root/'surfaces/src/glyphs.json').read_bytes()
+ofl=(root/'fonts/OFL.txt').read_text(encoding='utf-8').strip()
+notices=(root/'surfaces/src/NOTICES.txt').read_text(encoding='utf-8')
+for file in ['LICENSE', 'fonts/OFL.txt', 'source/DM-Sans-OFL.txt', 'surfaces/src/DM-Sans-OFL.txt']:
+    assert (root/file).read_text(encoding='utf-8').strip() in notices, file
+for directory in [root,root/'surfaces']:
+    html=(directory/'index.html').read_text(encoding='utf-8')
+    assert '<script type="text/plain" id="licenses">'+notices+'</script>' in html, directory
+    dm=directory/('source' if directory==root else 'src')/'dm-sans.woff2'
+    assert base64.b64encode(dm.read_bytes()).decode() in html, dm
+tester=(root/'index.html').read_text(encoding='utf-8')
+expected_fonts={f'PinskyVertical{cut}-Regular.{ext}' for cut in ('','Tall') for ext in ('ttf','otf','woff2')}
+assert {p.name for p in (root/'fonts').glob('*') if p.suffix in {'.ttf','.otf','.woff2'}}==expected_fonts
 def sort_boxes(glyph):
     pen=RecordingPen()
     glyph.draw(pen)
@@ -27,6 +42,11 @@ for path in sorted((root/'fonts').iterdir()):
     tall='Tall' in path.stem
     model=models['Tall' if tall else 'Regular']
     ft=TTFont(path,checkChecksums=2)
+    assert ft['name'].getDebugName(0)==ofl.splitlines()[0], path
+    assert ft['name'].getDebugName(13)==ofl, path
+    assert ft['name'].getDebugName(14)=='https://openfontlicense.org/', path
+    if path.suffix in {'.ttf','.woff2'}:
+        assert base64.b64encode(path.read_bytes()).decode() in tester, path
     gs=ft.getGlyphSet()
     cm=ft.getBestCmap()
     assert set(cm)==set(map(ord,model))

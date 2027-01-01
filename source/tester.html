@@ -142,4 +142,5 @@ window.addEventListener('resize',display)
 el.oninput=display;cut.onchange=selectCut;$('gap').oninput=display
 $('exp').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));link.download='Pinsky-'+cut.value+'-'+el.value.replace(/[^a-z0-9ñáéíóú]/gi,'_').slice(0,36)+'.svg';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)}
 showSet(group);selectCut();el.setSelectionRange(el.value.length,el.value.length)
-</script></html>
+</script>
+<script type="text/plain" id="licenses">%NOTICES%</script></html>

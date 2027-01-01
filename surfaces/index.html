@@ -254,4 +254,219 @@ input[type=range]:active::-webkit-slider-thumb{background:var(--hot)}
 `);return'<svg xmlns="http://www.w3.org/2000/svg" width="'+i+'" height="'+m+'" viewBox="0 0 '+i+" "+m+'">'+x+"</svg>"}function x6(e,t,a,{w:o,h:r,cx:c,cy:h}){let p=a.getContext("2d"),d=a.width,n=a.height;p.fillStyle="#101010",p.fillRect(0,0,d,n);let i=1/0,m=-1/0,x=1/0,u=-1/0;for(let v of e.bars)for(let[w,E]of v.outline)i=I(i,w),x=I(x,E),m=A(m,w),u=A(u,E);let l=I(o*.9/(m-i),r*.9/(u-x))*t.zoom;function z(v,w,E,S){p.beginPath();for(let[j,V]of v)p.lineTo(c+l*(j-(m+i)*.5),h-l*(V-(u+x)*.5));w?(p.fillStyle=E,p.fill()):(p.strokeStyle=E,p.lineWidth=S,p.stroke())}if(t.grid){let v=A(e.hw,e.hh)/10;for(let w=-10;w<=10;w++){let E=w*v;h1(E)<=e.hw&&z(Array.from({length:129},(S,j)=>e.at(E,e.hh*(j/64-1))),!1,"#444",d/1260),h1(E)<=e.hh&&z(Array.from({length:129},(S,j)=>e.at(e.hw*(j/64-1),E)),!1,"#444",d/1260)}}for(let v of e.bars)z(t.axes?v.axis:v.outline,!t.axes,v.accent?"#fb651a":"#f6f5f0",d/500)}var W1="",R1,Y,K;function y6(e,t){let a=[t.text,t.cut,t.gap,t.axes].join("|");if(a!==W1){Y=Math.max(20,Math.round(3e3*e.hw)),K=Math.max(20,Math.round(3e3*e.hh)),R1=new Uint8Array(Y*K);for(let o of e.bars){let r=t.axes?I(.009,o.width*.34):o.width,c=A(0,Math.round((o.x-r/2+e.hw)*Y/(2*e.hw))),h=I(Y,A(c+1,Math.round((o.x+r/2+e.hw)*Y/(2*e.hw)))),p=A(0,Math.round((o.y0+e.hh)*K/(2*e.hh))),d=I(K,Math.round((o.y1+e.hh)*K/(2*e.hh)));for(let n=p;n<d;n++)R1.fill(o.accent?2:1,n*Y+c,n*Y+h)}W1=a}}function Z1(e,t,a){a<0&&(e=-e,t=-t,a=-a);let o=A(0,-.39*e+.72*t+.575*a);return I(1,.43+.51*o+.11*a+.065*(1-a)**5)}function F1(e,t,a,o=!1,r){let c=r??{w:a.width,h:a.height,cx:a.width/2,cy:a.height/2};if(G(t.id))return x6(e,t,a,c);let{w:h,h:p,cx:d,cy:n}=c;y6(e,t);let{rotate:i,R:m}=G1(t),x=a.getContext("2d"),u=a.width,l=a.height,z=x.createImageData(u,l),v=z.data;new Uint32Array(v.buffer).fill(4279242768);let{k:E,offset:S,u:j,v:V}=e.d,E1=Y/(2*e.hw*E),l6=K/(2*e.hh*E),n1=["band","torus"].includes(t.id)?m6/14:t.id==="sphere"?.2:.18,v1=t.surface,I1=t.grid,X1=A(.65,I(h,p)/800),g1,w1;function Y1(D,q,T,b,_=!1){let L=(q-S)*E1+Y/2,P=T*l6+K/2,B=L>=0&&P>=0&&L<Y&&P<K?R1[f1(L)+Y*f1(P)]:0,N=246,R=242,f=232;if(B===2)N=255,R=100,f=20,b=.66+.34*b;else if(B===1)v1?(N=27,R=26,f=24):b=.46+.54*b;else{if(!I1&&!v1)return!1;let g=h1(q-n1*Math.round(q/n1)),C=h1(T-n1*Math.round(T/n1));if(I1&&(g<g1&&g1<n1*.13||C<w1&&w1<n1*.13))b*=v1?.63:.46;else if(!v1)return!1}_&&(b*=.52);let M=D*4;return v[M]=N*b,v[M+1]=R*b,v[M+2]=f*b,!0}if(t.id==="sphere"){let D=.47*I(h,p)*t.zoom,q=t.shift||0,[T,b,_]=m;for(let L=A(0,f1(n-D));L<I(l,n+D);L++){let P=(n-L-.5)/D,B=b1(A(0,1-P*P))*D;for(let N=A(0,f1(d-B));N<I(u,d+B);N++){let R=(N+.5-d)/D,f=1-R*R-P*P;if(f<0)continue;let M=b1(f);for(let g=1;g>=-1;g-=2){let C=g*M,O=t.param*A(1e-9,1+_[0]*R+_[1]*P+_[2]*C);if(g1=w1=X1/(D*O),Y1(L*u+N,(T[0]*R+T[1]*P+T[2]*C)/O-q/t.param,(b[0]*R+b[1]*P+b[2]*C)/O,Z1(R,P,C),g<0))break}}}}else{let R=function(f,M,g){let C=A(0,k1(I(f.x,M.x,g.x))),O=I(u-1,f1(A(f.x,M.x,g.x))),W=A(0,k1(I(f.y,M.y,g.y))),a1=I(l-1,f1(A(f.y,M.y,g.y))),o1=M.x-f.x,r1=M.y-f.y,i1=g.x-f.x,s1=g.y-f.y,d1=o1*s1-r1*i1;if(h1(d1)<1e-9)return;let e1=1/d1;if(I1){let U=(X,Z)=>X1*h1(e1)*b1((X*s1-Z*r1)**2+(Z*o1-X*i1)**2);g1=U(M.u-f.u,g.u-f.u),w1=U(M.v-f.v,g.v-f.v)}for(let U=W;U<=a1;U++)for(let X=C;X<=O;X++){let Z=X-f.x,_1=U-f.y,c1=(Z*s1-_1*i1)*e1,l1=(_1*o1-Z*r1)*e1,m1=1-c1-l1;if(I(m1,l1,c1)<-1e-7)continue;let A1=U*u+X,B1=m1*f.z+c1*M.z+l1*g.z;B1<=D[A1]||Y1(A1,m1*f.u+c1*M.u+l1*g.u,m1*f.v+c1*M.v+l1*g.v,m1*f.l+c1*M.l+l1*g.l)&&(D[A1]=B1)}},D=new Float32Array(u*l).fill(-1/0),q=o?84:184,T=o?46:100,b=[],_=1/0,L=-1/0,P=1/0,B=-1/0;for(let f=0;f<=T;f++)for(let M=0;M<=q;M++){let g=S+(2*M/q-1)*j,C=(2*f/T-1)*V,[O,W,a1]=i(e.map(g,C));_=I(O,_),L=A(O,L),P=I(W,P),B=A(W,B),b.push({x:O,y:W,z:a1,u:g,v:C,l:0})}let N=I(h*.92/(L-_),p*.91/(B-P))*t.zoom;for(let f=0;f<b.length;f++){let M=b[f],g=f%(q+1)?b[f-1]:M,C=f%(q+1)!==q?b[f+1]:M,O=b[f-q-1]||M,W=b[f+q+1]||M,a1=C.x-g.x,o1=C.y-g.y,r1=C.z-g.z,i1=W.x-O.x,s1=W.y-O.y,d1=W.z-O.z,e1=o1*d1-r1*s1,U=r1*i1-a1*d1,X=a1*s1-o1*i1,Z=1/b1(e1*e1+U*U+X*X);M.l=Z1(e1*Z,U*Z,X*Z)}for(let f of b)f.x=d+N*(f.x-(_+L)/2),f.y=n-N*(f.y-(P+B)/2);for(let f=0;f<T;f++)for(let M=0;M<q;M++){let g=M+f*(q+1),C=g+q+1;R(b[g],b[g+1],b[C]),R(b[g+1],b[C+1],b[C])}}x.putImageData(z,0,0)}function J1(e,t){return JSON.stringify({version:1,typeface:"Pinsky Vertical",settings:t,formula:u1[t.id][2],coordinates:"Right-handed XYZ, Y up, before camera. Axis goes from bottom to top. Close outline to first point.",domain:e.d,hw:e.hw,hh:e.hh,bars:e.bars},(a,o)=>typeof o=="number"?+o.toFixed(9):o)}function K1(e,t){let a=["# Pinsky Vertical / "+t.id+" / Y up"],o=1,r=c=>{a.push("v "+c.map(h=>+h.toFixed(8)).join(" ")),o++};for(let c of e.bars)if(a.push("g glyph_"+c.index+"_part_"+c.part+(c.accent?"_orange":"")),t.axes){let h=o;c.axis.forEach(r),a.push("l "+c.axis.map((p,d)=>d+h).join(" "))}else{let h=q1(c,e.d,t.id),p=c.axis.length-1;for(let d=0;d<=p;d++)for(let n=0;n<=h;n++){let i=o;r(c.point(n/h,d/p)),n&&d&&a.push("f "+[i-h-2,i-h-1,i,i-1].join(" "))}}return a.join(`
 `)+`
 `}var s=e=>document.getElementById(e),k=s("art"),H=(e,t)=>s(e).textContent=t,a6=(e,t)=>s(e).setAttribute("aria-pressed",t),$=["sphere","torus","minimal","band","enneper","ripple","spiral","exp","mobius","flat"],M6={sphere:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="5" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/>',torus:'<ellipse cx="12" cy="12" rx="10" ry="7"/><ellipse cx="12" cy="12" rx="5" ry="2"/>',minimal:'<path d="M3 3q12 9 0 18h18Q9 12 21 3ZM7 8q5 2 10 0M7 16q5-2 10 0"/>',band:'<path d="M2 13C2-5 22 26 22 11S2 31 2 13ZM6 10l11 5"/>',enneper:'<path d="M12 12Q-5 6 12 2q17 4 0 10t0 10q17-4 0-10Z"/>',ripple:'<path d="M2 8q5-6 10 0t10 0M2 13q5-6 10 0t10 0M2 18q5-6 10 0t10 0"/>',spiral:'<path d="M11 12a2 2 0 1 1 4 0 4 4 0 1 1-8 0 6 6 0 1 1 12 0 8 8 0 1 1-16 0A10 10 0 0 1 13 2"/>',exp:'<path d="M3 21V3M3 21h18M5 18Q16 18 20 3"/>',mobius:'<path d="M3 19Q16 19 20 3M3 12Q12 12 15 3M3 6Q7 6 9 3"/>',flat:'<path d="m7 5-5 14h15l5-14zM5 12h14M15 5 9 19"/>'},y,F,t1=!1,o6=0,r6,x1,D1=0,$1,T1;for(let e of $)s("map").add(new Option(u1[e][0],e));function i6([e,t,a,o,r],c){let h=document.createElement("div");h.className="range",h.innerHTML='<div class="values"><label for="'+e+'">'+t+'</label><output for="'+e+'"></output></div><div class="track"><input type="range"></div>';let p=h.querySelector("input");return Object.assign(p,{id:e,min:a,max:o,step:r,value:c}),p.oninput=()=>{e==="param"&&p1(),M1()},h}s("spacing").append(i6(["gap","Espaciado",0,260,1],0));function e6(e){let t=s(e),a=t.valueAsNumber,o=(a-t.min)/(t.max-t.min);t.parentNode.style.setProperty("--fraction",o);let r=a.toFixed(t.step==="0.01"?2:t.step==="0.1"?1:0);return e==="gap"&&(r="+"+a),e==="coverage"&&(r=Math.round(a*100)+"%"),(e==="phase"||e==="param"&&y.id==="minimal")&&(r+="\xB0"),t.closest(".range").querySelector("output").value=r,t.setAttribute("aria-valuetext",r),a}function y1(e){p1(),y=P1(e);let[,t,a,o]=u1[e];s("map").value=e,s("shape").innerHTML=M6[e],s("sliders").replaceChildren(...J[e].map(r=>i6(r,y[r[0]]))),s("vary").disabled=s("start").hidden=!J[e].length,s("surfLabel").hidden=s("gesture").hidden=G(e),k.style.cursor=G(e)?"default":"grab",H("kind",t),H("formula",a),H("desc",o),M1()}function M1(){Object.assign(y,{text:s("text").value,cut:s("cut").value,gap:e6("gap"),axes:s("axes").checked,grid:s("grid").checked,surface:s("surface").checked});for(let[t]of J[y.id])y[t]=e6(t);H("scale",Math.round(y.zoom*100)+"%"),F=S1(C1[y.cut],y,{sample:G(y.id)}),H("notice",F.error||""),s("save").disabled=s("start").disabled=!!F.error,F.error&&t1&&p1();let e=F.error?0:new Set(F.bars.map(t=>t.index+":"+t.x)).size;H("stats",F.error?"":F.bars.length+(F.bars.length===1?" trazo":" trazos")+" \xB7 "+e+(e===1?" columna":" columnas")),H("exportNote",{PNG:"Vista actual con fondo \xB7 2400 px",SVG:"Todos los trazos proyectados, sin fondo.",JSON:"Ejes, contornos XYZ y par\xE1metros.",OBJ:y.axes?"Una polil\xEDnea 3D por trazo.":"Mallas 3D. Activa \xABEjes\xBB para polil\xEDneas."}[s("format").value]),Q()}function t6(e){if(!k.clientWidth)return;let t=Math.min(e?1:3,(e?960:2900)/Math.max(k.clientWidth,k.clientHeight)),a=Math.round(k.clientWidth*t),o=Math.round(k.clientHeight*t);(k.width!==a||k.height!==o)&&(k.width=a,k.height=o);let r=s("stage").getBoundingClientRect();F.error?k.getContext("2d").clearRect(0,0,a,o):F1(F,y,k,e,{w:r.width*t,h:r.height*t,cx:(r.x+r.width/2)*t,cy:(r.y+r.height/2)*t})}function Q(){D1||(D1=requestAnimationFrame(()=>{D1=0,t6(!0)})),clearTimeout($1),$1=setTimeout(()=>{t1||t6(!1)},115)}function p1(){cancelAnimationFrame(T1),t1=!1,a6("start",!1),H("start","Animar")}function s6(e){if(!t1)return;let[,,t,a]=J[y.id][0];s("param").value=t+(a-t)*(.5-.5*Math.cos(o6+(e-r6)*Math.PI/8e3)),M1(),t1&&(T1=requestAnimationFrame(s6))}s("start").onclick=()=>{if(t1){p1(),Q();return}let[,,e,t]=J[y.id][0];o6=Math.acos(Math.max(-1,Math.min(1,1-2*(y.param-e)/(t-e)))),r6=performance.now(),t1=!0,a6("start",!0),H("start","Pausar"),T1=requestAnimationFrame(s6)};s("reset").onclick=()=>{for(let e of["axes","grid","surface"])s(e).checked=s(e).defaultChecked;s("gap").value=0,y1(y.id)};s("map").onchange=()=>y1(s("map").value);s("vary").onclick=()=>{p1();for(let[e,,t,a,o]of J[y.id]){let r=Math.round((a-t)/o);s(e).value=t+Math.floor(Math.random()*(r+1))*o}M1()};s("prev").onclick=()=>y1($[($.indexOf(y.id)+$.length-1)%$.length]);s("next").onclick=()=>y1($[($.indexOf(y.id)+1)%$.length]);for(let e of["text","cut","axes","grid","surface","format"])s(e).oninput=M1;function N1(e){s("info").setAttribute("aria-expanded",e),s("explanation").hidden=!e,s("lab").classList.toggle("expanded",e)}function c6(e){s("more").setAttribute("aria-expanded",e),s("panel").classList.toggle("open",e)}s("info").onclick=()=>N1(s("explanation").hidden);s("more").onclick=()=>c6(!s("panel").classList.contains("open"));function U1(e){document.body.classList.toggle("focus",e),s("leave").hidden=!e,e?k.focus({preventScroll:!0}):s("expand").focus({preventScroll:!0}),Q()}s("expand").onclick=async()=>{U1(!0);try{await document.documentElement.requestFullscreen?.()}catch{}};s("leave").onclick=()=>{document.fullscreenElement?document.exitFullscreen():U1(!1)};document.onfullscreenchange=()=>{document.fullscreenElement||U1(!1)};document.addEventListener("keydown",e=>{e.key==="Escape"&&(s("leave").hidden?s("panel").classList.contains("open")?c6(!1):N1(!1):s("leave").click())});s("scale").onclick=()=>z1(1/y.zoom);k.addEventListener("pointerdown",()=>N1(!1));k.addEventListener("wheel",e=>{e.ctrlKey||e.metaKey||(e.preventDefault(),z1(Math.exp(-e.deltaY*.001)))},{passive:!1});function z1(e){y.zoom=Math.min(4,Math.max(.4,y.zoom*e)),H("scale",Math.round(y.zoom*100)+"%"),Q()}s("plus").onclick=()=>z1(1.2);s("minus").onclick=()=>z1(1/1.2);k.onpointerdown=e=>{G(y.id)||!e.isPrimary||(k.setPointerCapture(e.pointerId),x1=[e.clientX,e.clientY])};k.onpointermove=e=>{if(!x1||!e.isPrimary)return;let[t,a]=x1;y.yaw+=(e.clientX-t)*.009,y.pitch+=(e.clientY-a)*.009,x1=[e.clientX,e.clientY],Q()};k.onlostpointercapture=()=>{x1=null,Q()};k.onkeydown=e=>{let t={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];!t||G(y.id)||(e.preventDefault(),y.yaw+=t[0]*.1,y.pitch+=t[1]*.1,Q())};s("save").onclick=()=>{if(F.error)return;p1(),Q();let e=s("format").value,t="pinsky-"+y.id+(y.axes?"-axes":"")+"."+e.toLowerCase();function a(c){let h=document.createElement("a");h.href=URL.createObjectURL(c),h.download=t,h.click(),setTimeout(()=>URL.revokeObjectURL(h.href),3e4)}if(e==="PNG"){let c=document.createElement("canvas"),h=3600/Math.max(k.clientHeight,k.clientWidth);c.width=Math.round(k.clientWidth*h),c.height=Math.round(k.clientHeight*h),F1(F,y,c);let p=document.createElement("canvas");p.width=Math.round(c.width*2/3),p.height=Math.round(c.height*2/3),p.getContext("2d").drawImage(c,0,0,p.width,p.height),p.toBlob(a);return}let[o,r]={SVG:[Q1,"image/svg+xml"],JSON:[J1,"application/json"],OBJ:[K1,"text/plain"]}[e];a(new Blob([o(S1(C1[y.cut],y),y)],{type:r}))};var n6=location.hash.slice(1);y1(Object.hasOwn(u1,n6)?n6:"sphere");new ResizeObserver(Q).observe(s("stage"));})();
+</script>
+<script type="text/plain" id="licenses">Code
+MIT License
+
+Copyright (c) 2026 Bregy Malpartida
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Pinsky Vertical and Pinsky Vertical Tall
+Copyright 2026 Bregy Malpartida (https://pinsky.studio/)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+DM Sans
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Pinsky logos and supplied artwork © 2026 Bregy Malpartida. All rights reserved.
 </script></html>
