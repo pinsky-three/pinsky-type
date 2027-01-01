@@ -1,0 +1,10 @@
+**
+!Caddyfile
+!index.html
+!LICENSE
+!LICENSES.md
+!fonts/
+!fonts/*
+!source/
+source/*
+!source/DM-Sans-OFL.txt

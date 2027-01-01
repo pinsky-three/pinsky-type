@@ -70,3 +70,14 @@ The checks compare every encoded outline and advance with the vector data, verif
 ## Licenses
 
 The code uses the [MIT License](LICENSE). The two Pinsky Vertical cuts and their glyph data use the [SIL Open Font License 1.1](fonts/OFL.txt). DM Sans has its [own OFL notice](source/DM-Sans-OFL.txt). The supplied logos and artwork remain reserved. See the [file-by-file scope](LICENSES.md).
+
+## Deploy the type tester
+
+The root Dockerfile serves the standalone type tester and fonts with Caddy.
+Railway supplies `PORT`. The default is 8080 and `/healthz` returns `ok`.
+The Surfaces studio has its own deployment.
+
+```sh
+docker build -t pinsky-type .
+docker run --rm -p 8080:8080 pinsky-type
+```
